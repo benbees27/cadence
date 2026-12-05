@@ -1,0 +1,12 @@
+{
+  "name": "cadence",
+  "version": "1.0.0",
+  "description": "Read a cron expression in plain English and see exactly when it runs, in any time zone, daylight saving included.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8813 --bind 127.0.0.1"
+  },
+  "license": "MIT"
+}

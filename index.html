@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>cadence · when does this cron run?</title>
+<meta name="description" content="Read a cron expression in plain English and see exactly when it runs, in any time zone, daylight saving included.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d2430'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23f4f1ea' stroke-width='1.4'/%3E%3Cpath d='M8 5v3l2 1.5' fill='none' stroke='%23e8a33d' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.8" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg>cadence</div>
+  <span class="tag">cron, read aloud</span>
+</header>
+
+<main class="page">
+  <section class="entry">
+    <label for="expr" class="sr-only">Cron expression</label>
+    <input id="expr" class="expr" spellcheck="false" autocomplete="off" value="*/15 9-17 * * 1-5">
+    <div class="fields" id="fields"></div>
+    <p class="says" id="says" aria-live="polite"></p>
+    <ul class="notes" id="notes"></ul>
+    <div class="examples" id="examples" aria-label="Examples"></div>
+  </section>
+
+  <section class="runs-block">
+    <div class="block-head">
+      <h2>Next runs</h2>
+      <label class="zone">Time zone <select id="zone"></select></label>
+    </div>
+    <table class="runs">
+      <thead><tr><th>Date</th><th>Time</th><th>UTC offset</th><th>From now</th></tr></thead>
+      <tbody id="runs"></tbody>
+    </table>
+    <div id="dst"></div>
+  </section>
+
+  <section class="year-block">
+    <div class="block-head"><h2>The next twelve months</h2><span class="muted" id="day-count"></span></div>
+    <div class="year" id="year"></div>
+  </section>
+</main>
+<footer class="foot">Vixie cron rules, the cron on most Linux servers. Runs in your browser; nothing is sent anywhere.</footer>
+</body>
+</html>
